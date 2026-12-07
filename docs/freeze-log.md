@@ -133,9 +133,17 @@ All: WSL Ubuntu and Armoury Crate running, no red lines reported ("just freezes 
 | 06/12 | 12:35:04 | — | — | **EC polling test:** 1 h 19 min of EC reads every second, **no freeze** (stopped to boot Ubuntu) |
 | 06/12 | 14:30:49 | **19:05:23** | 4 h 34 min | **Ubuntu 26.04.1 live USB**, nothing installed, open-source drivers, microcode 0x12F, idle, on AC at 100%. NMI watchdog with panic + netconsole: **no output**. Ping/ARP from another PC died at the same second |
 
+## Phase 5: 7 December (charger transition test)
+
+| Date | Power-on | Freeze | Time since power-on | Conditions |
+|---|---|---|---|---|
+| 07/12 | 07:56:44 (Fast Startup resume; Windows kernel running since 06/12 19:11) | **10:56:15** (last per-second line) | **2 h 59 min 31 s** | Factory Windows 24H2 + WSL/Docker, hypervisor and Memory Integrity on, NVIDIA 566.07. Work use (Orca, Chrome, Docker, Armoury Crate). **Charger test:** started on battery, plugged in 08:43, unplugged 10:02, plugged in 10:41. Froze **on AC, 15 min after plugging in**, battery 63%. Per-second monitor without EC polling: normal values up to the last second (CPU 6–13%, GPU P5 63 °C ~11 W). LED and fans NI |
+
+**New observation (one case):** the freeze matched the **time since the laptop was powered on** (2 h 59 min), not the uptime of the Windows kernel (15 h 45 min, because Fast Startup resumed a hibernated kernel). This points to a count that restarts when the hardware powers on, not to the operating system. Not yet checked on the earlier work days whether each boot was full or Fast Startup.
+
 ## The same symptom on battery
 - **04/11 ~11:52**: on battery, nothing connected, Silent profile. Froze.
 - The user reports other battery-only freezes too (no exact time recorded).
 
 ## Summary of uptime-to-freeze (class A, sessions without sleep)
-2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.9–3.1 (×10, work week) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case.
+2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.9–3.1 (×11: work week ×10 + 07/12) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case.

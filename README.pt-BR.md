@@ -37,7 +37,7 @@ Complementa o [lucas-zimerman/Asus-ROG-Strix-freeze-repository](https://github.c
 - **Problemas secundários:** alguns **desligamentos instantâneos com a GPU em carga pesada** (jogos, OCCT) e alguns **timeouts da NVIDIA (0x141)** dos quais o Windows se recuperou. Veja [background-and-symptoms](docs/background-and-symptoms.md).
 - **Nada fica registrado.** O Windows mostra só `Kernel-Power 41` com **BugcheckCode = 0**. Não há dump nem erro de hardware (WHEA), e nem o atalho de dump forçado pelo teclado funciona.
 - **Quando acontece:** quase sempre **ocioso ou em uso leve**, às vezes só ao clicar para abrir o Chrome. Nunca logo depois de ligar.
-- **Tempo entre ligar e travar:** de 1 h 09 min a 5 h 47 min. Em dias normais de trabalho, 10 de 10 travamentos aconteceram entre 2 h 54 min e 3 h 05 min depois de ligar. Reiniciar "zera" a contagem.
+- **Tempo entre ligar e travar:** de 1 h 09 min a 5 h 47 min. Em dias normais de trabalho, **11 de 11** travamentos aconteceram entre 2 h 54 min e 3 h 05 min depois de ligar. Reiniciar "zera" a contagem. Em 07/12 a contagem bateu com o tempo desde que o notebook foi **ligado** (2 h 59 min), e não com o tempo do kernel do Windows (15 h 45 min, após retomar pela inicialização rápida). Isso sugere que a contagem recomeça com o hardware, não com o sistema (um caso).
 - Começou por volta de setembro/2026, talvez antes. Já foram dezenas de ocorrências.
 
 ## O que descartei (e como)
@@ -53,6 +53,7 @@ Complementa o [lucas-zimerman/Asus-ROG-Strix-freeze-repository](https://github.c
 | Perfil de desempenho | Silencioso, Desempenho e Turbo | Travou em todos |
 | Estado do EC | **EC reset** (40 s no botão de ligar), em 07/11 | Travou de novo 2 dias depois |
 | Consulta ao EC a cada segundo (programas de monitoramento) | 1 h 19 min consultando o EC a cada segundo | Não travou: consultar o EC não é gatilho |
+| Conectar/desconectar o carregador como gatilho (sugerido por **[Lucas Zimerman]**) | 07/12: bateria → conectou → desconectou → conectou, com registro da tomada a cada segundo | **Não é gatilho.** Nenhum travamento perto das trocas; travou 15 min depois de conectar, com 2 h 59 min |
 | Estresse | OCCT de CPU, GPU, VRAM, RAM e CPU+RAM (5–15 min cada) | Passou. **O travamento não depende de carga** |
 | Malware e saúde da bateria | Varreduras e relatório da bateria | Limpo / bateria boa |
 
@@ -79,15 +80,15 @@ Isto é **hipótese**, não diagnóstico da ASUS.
 - SMART limpo nos dois SSDs.
 
 ## Próximos testes
-1. **Conectar e desconectar o carregador** enquanto uso na bateria (a retomada da carga é um dos gatilhos sugeridos por **[Lucas Zimerman]**): a troca dispara o travamento?
-2. **Ubuntu do pendrive com `intel_idle.max_cstate=1`** (núcleos limitados a C1), 2 sessões de 7 h ou mais: as trocas de estado de ociosidade são o gatilho?
-3. **MemTest86**, uma passada completa.
+1. **Ubuntu do pendrive com `intel_idle.max_cstate=1`** (núcleos limitados a C1), 2 sessões de 7 h ou mais: as trocas de estado de ociosidade são o gatilho?
+2. **MemTest86**, uma passada completa.
+3. Opcional: **desligamento completo × inicialização rápida**, para confirmar que a contagem de ~3 h começa ao ligar.
 4. **Assistência ASUS**, pedindo diagnóstico de placa, CPU e alimentação, com teste longo (6 h ou mais) em uso leve antes da devolução.
 
 ## Dados deste repositório
 | Caminho | O que é |
 |---|---|
-| [`data/`](data/README.md) | **Todos os logs de 1 segundo** (27/11, teste de fábrica 06/12 02:04, 06/12 12:30, Ubuntu 06/12 19:05), descritos em data/README.md |
+| [`data/`](data/README.md) | **Todos os logs de 1 segundo** (27/11, teste de fábrica 06/12 02:04, 06/12 12:30, Ubuntu 06/12 19:05, teste do carregador 07/12 10:56), descritos em data/README.md |
 | `data/2026-12-06_ubuntu-live/monitor-linux.ndjson` | Uma linha JSON por segundo, das 14:37:39 até **19:05:23 (travamento)**, no Ubuntu do pendrive. Campos: % CPU, interrupções, estados de pacote (`pc2…pc10`), potência do pacote, temperaturas da CPU e do NVMe, contagem de SMI, GPE/SCI, tomada/bateria e processos principais |
 | `data/2026-12-06_windows-12-30/*.ndjson` | Windows, uma linha por segundo até o **travamento das 12:30:58** (1 h 09 min depois de ligar). O arquivo das 12:29:52 também consulta o EC (temperatura da CPU, ventoinhas) |
 | `tools/windows/monitor-segundo.ps1` | O monitor de 1 segundo para Windows (PowerShell; grava cada linha direto no disco, para o último segundo sobreviver ao travamento) |

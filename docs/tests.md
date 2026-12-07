@@ -50,6 +50,7 @@ Each change was tested **one at a time**, where possible over several normal-use
 | 20/11 | Battery health (`powercfg /batteryreport`): 78.4 of 90.0 Wh (~87%), stable since September | Healthy |
 | — | Original ASUS 3-prong charger; the outlet has 3 pins but **no ground wire** | Ungrounded outlet noted. Battery-only freezes show it is not required |
 | 06/12 | Polling the EC (ASUS WMI: fans, CPU temp) every second for 1 h 19 min | **No freeze**, so EC polling is not a trigger |
+| 07/12 | **Charger plug/unplug transitions** ([Lucas Zimerman] suggested charge resume as a trigger): on battery from power-on, plugged in at 08:43 (28%), unplugged at 10:02 (100%), plugged in at 10:41 (40%). Pre-set criterion: freeze within ~1 min of a transition, more than once | **Negative.** No transition caused a freeze. It froze at 10:56:15, **15 min after** the last plug-in, 2 h 59 min after power-on |
 
 ## Memory and storage
 | When | Test / change | Result |
@@ -77,7 +78,9 @@ Each change was tested **one at a time**, where possible over several normal-use
 | 06/12 | Ubuntu: **NMI watchdog with panic + netconsole** to another PC, plus ping every second | **Nothing** sent. Ping and ARP stopped in the same second |
 
 ## Pending / next
-1. Charger plug/unplug transitions (a trigger suggested by Lucas Zimerman's EC analysis).
-2. Ubuntu live with `intel_idle.max_cstate=1` (cores limited to C1), 2 sessions of 7 h or more.
-3. MemTest86, one full pass.
+1. Ubuntu live with `intel_idle.max_cstate=1` (cores limited to C1), 2 sessions of 7 h or more.
+2. MemTest86, one full pass.
+3. Optional: full shutdown vs. Fast Startup, to confirm that the ~3 h count starts at power-on (see 07/12 in the freeze log).
 4. ASUS service center: board / CPU / power diagnosis with a long light-use test.
+
+Done: charger plug/unplug transitions (07/12): negative, see "Power and peripherals".
