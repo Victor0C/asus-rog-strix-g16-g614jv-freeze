@@ -133,17 +133,25 @@ All: WSL Ubuntu and Armoury Crate running, no red lines reported ("just freezes 
 | 06/12 | 12:35:04 | — | — | **EC polling test:** 1 h 19 min of EC reads every second, **no freeze** (stopped to boot Ubuntu) |
 | 06/12 | 14:30:49 | **19:05:23** | 4 h 34 min | **Ubuntu 26.04.1 live USB**, nothing installed, open-source drivers, microcode 0x12F, idle, on AC at 100%. NMI watchdog with panic + netconsole: **no output**. Ping/ARP from another PC died at the same second |
 
-## Phase 5: 7 December (charger transition test)
+## Phase 5: 7–9 December (charger test, RAM reseat, Windows 26H2)
 
 | Date | Power-on | Freeze | Time since power-on | Conditions |
 |---|---|---|---|---|
 | 07/12 | 07:56:44 (Fast Startup resume; Windows kernel running since 06/12 19:11) | **10:56:15** (last per-second line) | **2 h 59 min 31 s** | Factory Windows 24H2 + WSL/Docker, hypervisor and Memory Integrity on, NVIDIA 566.07. Work use (Orca, Chrome, Docker, Armoury Crate). **Charger test:** started on battery, plugged in 08:43, unplugged 10:02, plugged in 10:41. Froze **on AC, 15 min after plugging in**, battery 63%. Per-second monitor without EC polling: normal values up to the last second (CPU 6–13%, GPU P5 63 °C ~11 W). LED and fans NI |
+| 07/12 | 13:25:07 (**cold boot**, after a full shutdown at 12:22) | ~16:15:28–16:16:50 (last logged event) | **~2 h 50–2 h 52 min** | First freeze on **Windows 11 26H2** (installed earlier that day). WSL/hypervisor running. No per-second monitor. AC/battery, LED and fans NI |
+| 07/12 | 21:10:17 (Fast Startup) | **08/12 00:04:48** (last per-second line) | **2 h 54 min 31 s** | **RAM modules removed and reseated** just before this session. Left on overnight, idle, on AC at 100%, CPU 0–11% in the last seconds. Per-second monitor (no EC polling) |
+| 08/12 | 07:58:43 (cold boot) | ~10:43:30–10:48 (last logged event) | **~2 h 45–2 h 49 min** | Work use, WSL running. No monitor. Details NI |
+| 08/12 | 13:50:50 (Fast Startup, after a normal shutdown at 12:50) | ~16:35:58–16:36:50 (last logged event) | **~2 h 45–2 h 46 min** | Work use. No monitor. Details NI |
+| 09/12 | 08:06:01 (Fast Startup) | ~10:54:41–10:56 (last logged event) | **~2 h 49–2 h 50 min** | Work use. No monitor. Details NI |
+| 09/12 | 13:48:07 (Fast Startup, after a normal shutdown at 13:01) | ~16:36:52–16:38 (last logged event) | **~2 h 49–2 h 50 min** | Work use. No monitor. Details NI |
 
-**New observation (one case):** the freeze matched the **time since the laptop was powered on** (2 h 59 min), not the uptime of the Windows kernel (15 h 45 min, because Fast Startup resumed a hibernated kernel). This points to a count that restarts when the hardware powers on, not to the operating system. Not yet checked on the earlier work days whether each boot was full or Fast Startup.
+**New observation (one case):** the freeze matched the **time since the laptop was powered on** (2 h 59 min), not the uptime of the Windows kernel (15 h 45 min, because Fast Startup resumed a hibernated kernel). This points to a count that restarts when the hardware powers on, not to the operating system. The later cases agree: after a normal shutdown and power-on (08/12 13:50, 09/12 13:48) and after a cold boot (07/12 13:25, 08/12 07:58), the ~3 h count restarted from zero each time.
+
+**7–9 December in short:** 7 class A freezes in 3 days, all ~2 h 45–3 h 00 after power-on, all with KP41 code 0 and no WHEA or dump. **Reseating the RAM changed nothing** (froze at 2 h 54 min). **Windows 26H2** changed nothing. The most recent cases came slightly earlier (~2 h 45–2 h 50) than the late-November series (2 h 54–3 h 05).
 
 ## The same symptom on battery
 - **04/11 ~11:52**: on battery, nothing connected, Silent profile. Froze.
 - The user reports other battery-only freezes too (no exact time recorded).
 
 ## Summary of uptime-to-freeze (class A, sessions without sleep)
-2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.9–3.1 (×11: work week ×10 + 07/12) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case.
+2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.75–2.85 (×5: 07–09/12) · 2.9–3.1 (×12: work week ×10 + 07/12 + 08/12 overnight) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case.

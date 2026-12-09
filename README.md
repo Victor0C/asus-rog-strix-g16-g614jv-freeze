@@ -37,7 +37,7 @@ Inspired by and complementary to [lucas-zimerman/Asus-ROG-Strix-freeze-repositor
 - **Secondary problems:** a few **instant power-offs under heavy GPU load** (games, OCCT) and some recovered **NVIDIA timeouts (0x141)**. See [background-and-symptoms](docs/background-and-symptoms.md).
 - **Nothing is logged.** Windows records only `Kernel-Power 41` with **BugcheckCode = 0**. There is no dump and no WHEA/hardware error, and even the forced-crash keyboard shortcut does not produce a dump.
 - **When:** mostly **idle or light use** (browsing, IDE, even just clicking to open Chrome). It has never happened right after power-on.
-- **Time from boot to freeze:** 1 h 09 min to 5 h 47 min. On ordinary work days, **11 of 11** freezes happened between 2 h 54 min and 3 h 05 min after boot. Rebooting "resets the clock". On 07/12 the count matched the time since **power-on** (2 h 59 min), not the Windows kernel uptime (15 h 45 min after a Fast Startup resume), which suggests the count restarts with the hardware, not with the OS (one case).
+- **Time from boot to freeze:** 1 h 09 min to 5 h 47 min. On ordinary days since late November, **17 of 17** freezes happened between ~2 h 45 min and 3 h 05 min after power-on (the 5 most recent, on 07–09/12, at ~2 h 45–2 h 52). Rebooting "resets the clock". On 07/12 the count matched the time since **power-on** (2 h 59 min), not the Windows kernel uptime (15 h 45 min after a Fast Startup resume), which suggests the count restarts with the hardware, not with the OS (one case).
 - It started around September 2026 (possibly earlier). Dozens of occurrences.
 
 ## What I ruled out (and how)
@@ -88,7 +88,7 @@ This is a **hypothesis**, not an ASUS diagnosis.
 ## Data in this repository
 | Path | What it is |
 |---|---|
-| [`data/`](data/README.md) | **All per-second logs** (27/11, factory test 06/12 02:04, 06/12 12:30, Ubuntu 06/12 19:05, charger test 07/12 10:56), described in data/README.md |
+| [`data/`](data/README.md) | **All per-second logs** (27/11, factory test 06/12 02:04, 06/12 12:30, Ubuntu 06/12 19:05, charger test 07/12 10:56, RAM reseat overnight 08/12 00:04), described in data/README.md |
 | `data/2026-12-06_ubuntu-live/monitor-linux.ndjson` | One JSON line per second, 14:37:39 → **19:05:23 (freeze)**, Ubuntu live. Fields: CPU %, interrupts, package C-states (`pc2…pc10`), package W, CPU/NVMe temps, SMI count, GPE/SCI, AC/battery, top processes |
 | `data/2026-12-06_windows-12-30/*.ndjson` | Windows, one line per second up to the **12:30:58 freeze** (1 h 09 min after boot). The 12:29:52 file also polls the EC (CPU temp, fans) |
 | `tools/windows/monitor-segundo.ps1` | The 1 Hz Windows logger (PowerShell; writes and flushes every line so the last second survives a freeze) |

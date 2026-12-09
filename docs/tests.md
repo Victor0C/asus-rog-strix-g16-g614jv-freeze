@@ -18,6 +18,7 @@ Each change was tested **one at a time**, where possible over several normal-use
 | 05–06/12 | **ASUS Cloud Recovery** (factory image from the BIOS over Ethernet), BIOS defaults (F9), offline, **nothing of mine installed, no WSL/Docker/hypervisor, no GPU vendor drivers, no Armoury Crate** | **Froze twice** (2 h 23 min in audit mode; 5 h 47 min on clean factory Windows) |
 | 06/12 | Factory Windows + all factory drivers/apps + Memory Integrity and hypervisor back on | Froze (1 h 09 min) |
 | 06/12 | **Ubuntu 26.04.1 live USB**, nothing installed, open-source drivers, same microcode (0x12F) | **Froze (4 h 34 min)** |
+| 07/12 | Windows Update to **Windows 11 26H2** | Froze (07/12 ~2 h 51 min; 6 more times by 09/12) |
 
 ## Drivers and firmware
 | When | Test / change | Result |
@@ -59,6 +60,7 @@ Each change was tested **one at a time**, where possible over several normal-use
 | 09/10 | Memory monitor up to the freeze | 77% commit at the last sample, so memory was **not** exhausted |
 | 07/11 | OCCT Memory (80% RAM, 15 min), CPU+RAM (15 min), VRAM (80%, 10 min) | Passed |
 | 05/12 | Second SSD **physically removed** | Froze |
+| 07/12 | **Both RAM modules removed and reseated** | Froze (08/12 00:04:48, 2 h 54 min after power-on, left on overnight) |
 | 06/12 | SMART / NVMe error logs of both SSDs (from Linux) | Clean, 0 media errors |
 
 ## Stress / thermal
