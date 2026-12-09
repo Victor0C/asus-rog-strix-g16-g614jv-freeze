@@ -38,7 +38,7 @@ Complementa o [lucas-zimerman/Asus-ROG-Strix-freeze-repository](https://github.c
 - **Nada fica registrado.** O Windows mostra só `Kernel-Power 41` com **BugcheckCode = 0**. Não há dump nem erro de hardware (WHEA), e nem o atalho de dump forçado pelo teclado funciona.
 - **Quando acontece:** quase sempre **ocioso ou em uso leve**, às vezes só ao clicar para abrir o Chrome. Nunca logo depois de ligar.
 - **Tempo entre ligar e travar:** de 1 h 09 min a 5 h 47 min. Em dias normais desde o fim de novembro, **17 de 17** travamentos aconteceram entre ~2 h 45 min e 3 h 05 min depois de ligar (os 5 mais recentes, de 07 a 09/12, entre ~2 h 45 e 2 h 52). Reiniciar "zera" a contagem. Em 07/12 a contagem bateu com o tempo desde que o notebook foi **ligado** (2 h 59 min), e não com o tempo do kernel do Windows (15 h 45 min, após retomar pela inicialização rápida). Isso sugere que a contagem recomeça com o hardware, não com o sistema (um caso).
-- Começou por volta de setembro/2026, talvez antes. Já foram dezenas de ocorrências.
+- Começou **no mínimo no início de 2026**. Só passei a registrar em detalhe a partir de setembro/2026. Já foram dezenas de ocorrências.
 
 ## O que descartei (e como)
 | Hipótese | Teste | Resultado |

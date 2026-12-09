@@ -38,7 +38,7 @@ Inspired by and complementary to [lucas-zimerman/Asus-ROG-Strix-freeze-repositor
 - **Nothing is logged.** Windows records only `Kernel-Power 41` with **BugcheckCode = 0**. There is no dump and no WHEA/hardware error, and even the forced-crash keyboard shortcut does not produce a dump.
 - **When:** mostly **idle or light use** (browsing, IDE, even just clicking to open Chrome). It has never happened right after power-on.
 - **Time from boot to freeze:** 1 h 09 min to 5 h 47 min. On ordinary days since late November, **17 of 17** freezes happened between ~2 h 45 min and 3 h 05 min after power-on (the 5 most recent, on 07–09/12, at ~2 h 45–2 h 52). Rebooting "resets the clock". On 07/12 the count matched the time since **power-on** (2 h 59 min), not the Windows kernel uptime (15 h 45 min after a Fast Startup resume), which suggests the count restarts with the hardware, not with the OS (one case).
-- It started around September 2026 (possibly earlier). Dozens of occurrences.
+- It started **at least at the beginning of 2026**. I only began logging it in detail in September 2026. Dozens of occurrences.
 
 ## What I ruled out (and how)
 | Hypothesis | Test | Result |

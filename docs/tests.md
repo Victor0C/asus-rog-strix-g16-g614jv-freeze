@@ -56,7 +56,7 @@ Each change was tested **one at a time**, where possible over several normal-use
 ## Memory and storage
 | When | Test / change | Result |
 |---|---|---|
-| Sep–Oct (date not recorded) | RAM upgraded 16 GB (original) → 2×16 GB ADATA DDR5-5600 | Froze before and after |
+| After the freezes started (date not recorded) | RAM upgraded 16 GB (original) → 2×16 GB ADATA DDR5-5600 | Froze before and after |
 | 09/10 | Memory monitor up to the freeze | 77% commit at the last sample, so memory was **not** exhausted |
 | 07/11 | OCCT Memory (80% RAM, 15 min), CPU+RAM (15 min), VRAM (80%, 10 min) | Passed |
 | 05/12 | Second SSD **physically removed** | Froze |

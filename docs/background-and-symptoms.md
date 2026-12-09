@@ -5,8 +5,8 @@
 ## How it started (as I remember it)
 1. The laptop (G614JV, 2023) came with ASUS's factory Windows 11. For work I used it in **dual boot with Ubuntu** (GRUB). **No freezes** in that period.
 2. I added a **second NVMe SSD** (512 GB). The laptop kept working without freezes.
-3. I replaced the dual boot with **Windows 11 + WSL2**: formatted, clean install, set up WSL. **The freezes started after this format.**
-4. I upgraded the RAM from 16 GB (original) to 2×16 GB DDR5-5600, hoping it would help. It did not.
+3. I replaced the dual boot with **Windows 11 + WSL2**: formatted, clean install, set up WSL. **The freezes started after this format, at least at the beginning of 2026.**
+4. Later (date not recorded), believing it was a memory problem, I upgraded the RAM from 16 GB (original) to 2×16 GB DDR5-5600. It did not help.
 5. I formatted again with the official Microsoft image (current install from 05/09/2026). It kept freezing.
 6. On 05–06/12/2026 I did the ASUS factory restore (Cloud Recovery) and ran Ubuntu from a USB stick. **It froze on both.**
 

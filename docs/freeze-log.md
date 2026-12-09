@@ -22,7 +22,7 @@ All times are local (UTC−03:00, America/Sao_Paulo). Dates are DD/MM/2026.
 
 ---
 
-## Phase 1: September to 27 October (Windows 11 clean install + WSL2; RAM upgraded 16 → 32 GB at some point in this period)
+## Phase 1: September to 27 October (Windows 11 clean install + WSL2; RAM already upgraded 16 → 32 GB earlier, after the freezes had started, date not recorded)
 
 Most of these were found in the event log afterwards, so details are scarce. The pattern is already visible: **nearly every morning between ~11:00 and ~12:30**, about 3 h after the usual ~08:00 boot on work days.
 
