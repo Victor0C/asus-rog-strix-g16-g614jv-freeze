@@ -33,7 +33,7 @@ What I see and feel:
 
 When it happens:
 - **Idle or light use** most of the time: IDE, browser, terminal, video calls, or just clicking to open Chrome. It also happened while gaming (Valhalla, RDR2), but not more often than at idle.
-- **Never right after boot.** The shortest uptime was 1 h 09 min. On work days the typical uptime was ~3 h, and at most 5 h 47 min.
+- **Almost never right after boot.** Until 12/12 the shortest uptime was 1 h 09 min. On the evening of 12/12 it froze twice in a row only ~30 and ~26 min after power-on. On work days the typical uptime was ~3 h, and at most 5 h 47 min.
 - On work days (boot ~08:00) it froze **between 11:00 and 12:30 almost every day** for months, and again ~3 h after an afternoon boot.
 - **Rebooting resets the clock**: a planned reboot around 10:30 seemed to avoid the late-morning freeze (an informal observation).
 - Sessions with **sleep/resume** in the middle behaved the same (timed from resume).

@@ -149,9 +149,22 @@ All: WSL Ubuntu and Armoury Crate running, no red lines reported ("just freezes 
 
 **7–9 December in short:** 7 class A freezes in 3 days, all ~2 h 45–3 h 00 after power-on, all with KP41 code 0 and no WHEA or dump. **Reseating the RAM changed nothing** (froze at 2 h 54 min). **Windows 26H2** changed nothing. The most recent cases came slightly earlier (~2 h 45–2 h 50) than the late-November series (2 h 54–3 h 05).
 
+## Phase 6: 10–12 December (two freezes far outside the pattern)
+
+| Date | Powered on | Freeze | Time since power-on | Conditions |
+|---|---|---|---|---|
+| 10/12 | 14:06:54 (Fast Startup, after a normal shutdown at 13:03) | after 16:57:24 (last logged event; exact time NI, next boot the following morning) | **≥ 2 h 50 min** | Work use. No monitor. Details NI |
+| 11/12 | 08:00:51 (cold boot, after the previous freeze) | ~10:52:00–10:53 (last logged event) | **~2 h 51–2 h 52 min** | Work use. No monitor. Details NI |
+| 12/12 | 18:56:45 (Fast Startup, after 1 h 12 min powered off; started on battery, charger plugged in 26 s later) | ~19:26:39–19:28 (last logged event) | **~30–32 min** | No monitor. Details NI |
+| 12/12 | 19:28:32 (cold boot, right after the previous freeze) | ~19:54:05–19:57 (last logged event) | **~26–28 min** | No monitor. Details NI |
+
+All four: KP41 code 0, no WHEA, no dump, Windows 26H2, BIOS 334.
+
+**10–12 December in short:** the first two follow the usual ~2 h 50 pattern. The two on the evening of 12/12 are the **shortest ever recorded** (~30 and ~26 min, back to back) and **do not fit** the "~3 h after power-on" pattern. Before them the laptop had been on for 1 h 26 min (16:18–17:44) without freezing and then off for 1 h 12 min. The cause of the early freezes is unknown (load, temperature and power conditions not recorded). Sessions that ended before the window did not freeze (for example 11/12 20:05–22:55, shut down by me at 2 h 49 min 47 s).
+
 ## The same symptom on battery
 - **04/11 ~11:52**: on battery, nothing connected, Silent profile. Froze.
 - The user reports other battery-only freezes too (no exact time recorded).
 
 ## Summary of uptime-to-freeze (class A, sessions without sleep)
-2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.75–2.85 (×5: 07–09/12) · 2.9–3.1 (×12: work week ×10 + 07/12 + 08/12 overnight) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case.
+2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.75–2.85 (×5: 07–09/12) · 2.9–3.1 (×12: work week ×10 + 07/12 + 08/12 overnight) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case, and two back-to-back cases on 12/12 at **~0.5 h** and **~0.45 h**. Not counted above: 10/12 (≥ 2.85 h) and 11/12 (~2.85 h).
