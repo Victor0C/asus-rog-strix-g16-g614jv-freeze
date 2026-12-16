@@ -162,9 +162,22 @@ All four: KP41 code 0, no WHEA, no dump, Windows 26H2, BIOS 334.
 
 **10–12 December in short:** the first two follow the usual ~2 h 50 pattern. The two on the evening of 12/12 are the **shortest ever recorded** (~30 and ~26 min, back to back) and **do not fit** the "~3 h after power-on" pattern. Before them the laptop had been on for 1 h 26 min (16:18–17:44) without freezing and then off for 1 h 12 min. The cause of the early freezes is unknown (load, temperature and power conditions not recorded). Sessions that ended before the window did not freeze (for example 11/12 20:05–22:55, shut down by me at 2 h 49 min 47 s).
 
+## Phase 7: 14–15 December (back to the pattern)
+
+| Date | Powered on | Freeze | Time since power-on | Conditions |
+|---|---|---|---|---|
+| 14/12 | 08:01:47 (Fast Startup) | ~10:49:44–10:51 (last logged event) | **~2 h 48–2 h 49 min** | Work use. No monitor. Details NI |
+| 14/12 | 14:05:29 (Fast Startup, after a normal shutdown at 13:19) | ~16:52:41–16:53 (last logged event) | **~2 h 47–2 h 48 min** | Work use. No monitor. Details NI |
+| 15/12 | 09:38:37 (**normal restart**; on since 08:00:52) | after 12:25:01 (last logged event; exact time NI, next boot 13:32) | **≥ 2 h 46 min** after the restart | No monitor. Details NI |
+| 15/12 | 13:32:45 (cold boot, after the previous freeze) | ~16:23:06–16:25 (last logged event) | **~2 h 50–2 h 52 min** | Work use. No monitor. Details NI |
+
+All four: KP41 code 0, no WHEA, no dump, Windows 26H2, BIOS 334.
+
+**14–15 December in short:** back to the usual ~2 h 45–2 h 52 after power-on. The 15/12 09:38 case suggests that a **normal restart also resets the count**, not only a shutdown (one case, exact freeze time unknown).
+
 ## The same symptom on battery
 - **04/11 ~11:52**: on battery, nothing connected, Silent profile. Froze.
 - The user reports other battery-only freezes too (no exact time recorded).
 
 ## Summary of uptime-to-freeze (class A, sessions without sleep)
-2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.75–2.85 (×5: 07–09/12) · 2.9–3.1 (×12: work week ×10 + 07/12 + 08/12 overnight) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case, and two back-to-back cases on 12/12 at **~0.5 h** and **~0.45 h**. Not counted above: 10/12 (≥ 2.85 h) and 11/12 (~2.85 h).
+2.4 · 2.5 · 2.7 · 2.7 · 2.9 · 2.75–2.85 (×5: 07–09/12) · 2.9–3.1 (×12: work week ×10 + 07/12 + 08/12 overnight) · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.7 · 3.8 · 3.9 · 4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.8 · 5.5 · 5.8 h, plus a single **1.15 h** case, and two back-to-back cases on 12/12 at **~0.5 h** and **~0.45 h**. Not counted above: 10/12 (≥ 2.85 h), 11/12 (~2.85 h), 14/12 (~2.8 h ×2), 15/12 (≥ 2.75 h after a restart, ~2.85 h).
